@@ -1,0 +1,22 @@
+{
+    "templates":[
+        {
+            "id": 1,
+            "name": "Academic Explanation",
+            "tag": "education",
+            "content": "Explain {topic} at a {level} level."
+            },
+        {
+            "id": 2,
+         "name": "Engineering Analysis",
+            "tag": "engineering",
+            "content": "Analyse {system} using {method}."
+            },
+        {
+            "id": 3,
+            "name": "Question Generator",
+            "tag" : "education",
+            "content": "Generate {number} questions on {subject} at {difficulty} level."
+            }
+        ]
+    }

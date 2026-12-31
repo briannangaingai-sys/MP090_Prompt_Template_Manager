@@ -1,0 +1,51 @@
+[
+    {
+        "version": 1,
+        "template_id": 2,
+        "template_name": "Engineering Analysis",
+        "values": {
+            "system": "simulation",
+            "method": "slides"
+        },
+        "prompt": "Analyse simulation using slides.",
+        "word_count": 4,
+        "saved_at": "2026-12-31 11:27:24"
+    },
+    {
+        "version": 2,
+        "template_id": 1,
+        "template_name": "Academic Explanation",
+        "values": {
+            "topic": "mathematical induction",
+            "level": "first year university student"
+        },
+        "prompt": "Explain mathematical induction at a first year university student level.",
+        "word_count": 10,
+        "saved_at": "2026-12-31 11:42:21"
+    },
+    {
+        "version": 3,
+        "template_id": 3,
+        "template_name": "Question Generator",
+        "values": {
+            "number": "20",
+            "subject": "simple statics",
+            "difficulty": "advanced"
+        },
+        "prompt": "Generate 20 questions on simple statics at advanced level.",
+        "word_count": 9,
+        "saved_at": "2026-12-31 11:45:15"
+    },
+    {
+        "version": 4,
+        "template_id": 2,
+        "template_name": "Engineering Analysis",
+        "values": {
+            "system": "machine learning ",
+            "method": "simulation"
+        },
+        "prompt": "Analyse machine learning  using simulation.",
+        "word_count": 5,
+        "saved_at": "2026-12-31 11:46:50"
+    }
+]

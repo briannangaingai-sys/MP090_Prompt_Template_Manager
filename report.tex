@@ -1,0 +1,120 @@
+\documentclass[12pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small, breaklines=true}
+
+\title{MP090: Prompt Template Manager}
+\author{Brian Nangaingai \\ FEE3/7848/2026 \\ FEE 3131}
+\date{\today}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+When you use similar prompts many times, typing them again gets
+tiring. A prompt template solves this. It is a piece of text with
+gaps, such as \{name\}, that you fill in before using it. My project, Prompt Template
+Manager (version 1.0), is a Python program that fills in these
+gaps, saves each finished prompt and lets you look at it later.
+
+\section{Objectives}
+\begin{itemize}
+  \item Load prompt templates from a JSON file
+  \item Fill placeholders with values typed by the user
+  \item Detect missing or unused values
+  \item Save each prompt with its date, time and word count
+  \item Plot the word counts of saved prompts
+\end{itemize}
+
+\section{Design and Implementation}
+I wrote the program in Python using the \texttt{json}, \texttt{re}, \texttt{os},
+\texttt{datetime} and \texttt{matplotlib} modules. It
+reads templates from \texttt{templates.json} and keeps saved prompts in
+\texttt{history.json}.
+
+\begin{itemize}
+  \item \texttt{load\_templates} reads the templates and handles a missing or badly formatted file.
+  \item \texttt{find\_placeholders} uses a regular expression to find placeholders.
+  \item \texttt{fill\_template} replaces them with values and rejects missing or unused values.
+  \item \texttt{save\_history} and \texttt{view\_history} store and display prompts.
+  \item \texttt{plot\_prompt\_lengths} draws a bar chart and saves it as \texttt{prompt\_lengths.png}.
+\end{itemize}
+
+From the main menu you can create a prompt, view your history,
+plot prompt lengths or quit. You cannot leave a value empty.
+
+\subsection{How a prompt is created}
+\begin{enumerate}
+  \item The program lists the available templates.
+  \item The user enters a template ID. A non-number or unknown ID is reported.
+  \item The program finds each placeholder in the template.
+  \item The user types a value for each one. Empty answers are asked for again.
+  \item The values replace the placeholders.
+  \item The prompt is saved to the history, then shown with its word count.
+\end{enumerate}
+
+\subsection{Template file format}
+The file holds a list called \texttt{templates}. Each template has an ID, a name and content. The sample used in testing was:
+\begin{lstlisting}
+{"templates": [{"id": 1, "name": "Email",
+  "content": "Write a {tone} email to {name}"}]}
+\end{lstlisting}
+
+\subsection{History records}
+Each saved entry stores a version number, template ID, template name, the values typed, the finished prompt, its word count and the time it was saved.
+
+\subsection{Error handling}
+\begin{itemize}
+  \item A missing or badly formatted template file is reported, and the program exits.
+  \item A missing history file is treated as an empty history.
+  \item A badly formatted history file is reported.
+  \item A failure to write the history file is reported.
+  \item Invalid menu choices show the accepted options.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+  \item Templates cannot be added or edited from the menu.
+  \item History cannot be searched or deleted.
+  \item If the history file is badly formatted, saving a new prompt overwrites it.
+\end{itemize}
+
+\section{Testing and Results}
+I checked the program with its test functions and a sample template file.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Test & Expected & Actual \\
+\hline
+Word counting (4 tests) & All pass & All passed \\
+Template counting (2 tests) & All pass & All passed \\
+Retrieval from file (4 tests) & All pass & All passed \\
+Loading history (1 test) & Returns a list & Passed \\
+Missing value & Rejected & Rejected with message \\
+Unused value & Rejected & Rejected with message \\
+All values supplied & Prompt filled & Prompt filled \\
+\hline
+\end{tabular}
+\end{center}
+
+\IfFileExists{prompt_lengths.png}{%
+\begin{center}
+\includegraphics[width=0.8\textwidth]{prompt_lengths.png}
+\end{center}}{}
+
+\section{Challenges}
+Write what was difficult and how you solved it.
+
+\section{Conclusion}
+This project shows that templates save time, because you only type
+the parts that change.
+Next, I would like users to be able to add templates from the
+menu and search them by tag.
+
+\end{document}
